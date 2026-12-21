@@ -1,0 +1,29 @@
+# Site-wide settings. Edit the text after each colon.
+title: Rex Zhu
+description: Engineering projects by Rex Zhu, an Electrical and Computer Engineering student at Carnegie Mellon University.
+url: https://rexjhzhu.github.io
+email: rexjhzhu@gmail.com
+linkedin: https://www.linkedin.com/in/rexjhzhu/
+github: https://github.com/rexjhzhu
+resume_pdf: /assets/files/rex-zhu-resume.pdf
+footer: Rex Zhu, Pittsburgh, PA
+
+# Visitor statistics. Put your GoatCounter code between the quotes to turn them on.
+# Example: if your dashboard is rexzhu.goatcounter.com, the code is "rexzhu".
+goatcounter: ""
+
+# Below here is how the site is built. You should not need to change it.
+timezone: America/New_York
+future: true
+permalink: /blog/:title/
+kramdown: { input: GFM, hard_wrap: true }   # a new line in the text is a new line on the page
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+defaults:
+  - scope: { path: "", type: projects }
+    values: { layout: project }
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+exclude: [README.md]

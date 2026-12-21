@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <!-- Only this site's own scripts may run here, and they may only talk to GitHub. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+  <title>Edit | Rex Zhu</title>
+  <link rel="icon" href="/assets/images/dino.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/vendor/toastui-editor.css">
+  <link rel="stylesheet" href="edit.css">
+</head>
+<body class="editor-page">
+  <header class="top">
+    <a class="name" href="/">Rex Zhu</a>
+    <nav aria-label="Editor"><a href="/">View site</a> <button type="button" id="signout" class="textlink" hidden>Sign out</button></nav>
+  </header>
+  <main id="main">
+    <p id="message" role="status" hidden></p>
+
+    <form id="signin" hidden>
+      <h1>Edit this site</h1>
+      <p>Only the owner of this site can publish from here. Sign in with a GitHub access token.</p>
+      <label for="token">GitHub access token</label>
+      <input id="token" type="password" autocomplete="current-password" required>
+      <label class="check"><input id="remember" type="checkbox"> Keep me signed in on this device</label>
+      <button class="button" type="submit">Sign in</button>
+      <details>
+        <summary>How to get a token</summary>
+        <ol>
+          <li>To keep drafts on GitHub, first <a target="_blank" rel="noopener" href="https://github.com/new?name=website-drafts&amp;visibility=private">create a private repository</a> named <code>website-drafts</code>. This is optional. Without it, drafts stay in this browser only.</li>
+          <li><a target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new?name=Website%20editor&amp;description=Edits%20my%20website&amp;expires_in=366&amp;contents=write">Open GitHub's new token page</a>.</li>
+          <li>Under Repository access, pick "Only select repositories" and choose <code>rexjhzhu.github.io</code>, plus <code>website-drafts</code> if you made it.</li>
+          <li>Under Permissions, check that Contents is set to "Read and write".</li>
+          <li>Generate the token, copy it and paste it above. Treat it like a password.</li>
+        </ol>
+      </details>
+    </form>
+
+    <section id="list" hidden>
+      <h1>Edit this site</h1>
+      <p class="actions"><button type="button" class="button" data-new="project">New project</button> <button type="button" class="button quiet" data-new="post">New blog post</button></p>
+      <p id="where"></p>
+      <div id="groups"></div>
+    </section>
+
+    <form id="edit" hidden>
+      <p class="bar">
+        <button type="button" class="textlink" id="back">All pages</button>
+        <span id="state"></span>
+        <button type="button" class="button quiet" id="save">Save draft</button>
+        <button type="submit" class="button">Publish</button>
+      </p>
+      <div id="fields"></div>
+      <div id="body"></div>
+      <p class="after"><button type="button" class="textlink" id="discard">Discard draft</button> <button type="button" class="textlink" id="unpublish">Take off the site</button></p>
+    </form>
+
+    <dialog id="confirm"><p></p><div class="actions"><button type="button" class="button" value="yes">Continue</button> <button type="button" class="button quiet" value="no">Cancel</button></div></dialog>
+  </main>
+  <script src="/assets/vendor/js-yaml.min.js"></script>
+  <script src="/assets/vendor/toastui-editor.js"></script>
+  <script src="edit.js" type="module"></script>
+</body>
+</html>

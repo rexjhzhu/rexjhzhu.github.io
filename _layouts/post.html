@@ -1,0 +1,9 @@
+---
+layout: default
+---
+<article>
+  <p class="back"><a href="/blog/">All posts</a></p>
+  <h1>{{ page.title }}</h1>
+  <p class="meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% if page.tags.size > 0 %}, {{ page.tags | join: ", " }}{% endif %}</p>
+  <div class="prose">{{ content }}</div>
+</article>

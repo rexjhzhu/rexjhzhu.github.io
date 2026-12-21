@@ -1,0 +1,26 @@
+---
+layout: default
+---
+<section class="hero">
+  <h1>{{ page.name_heading | default: site.title }}</h1>
+  <p class="headline">{{ page.headline }}</p>
+  <div class="prose">{{ content }}</div>
+  {% if page.availability %}<p class="availability">{{ page.availability | smartify }}</p>{% endif %}
+  <p class="actions"><a class="button" href="/projects/">View projects</a> <a class="button quiet" href="{{ site.resume_pdf }}">Resume (PDF)</a></p>
+</section>
+<div class="walk"><button type="button" class="dino" aria-label="Make the dinosaur jump">{% include dino.html %}</button></div>
+{% assign featured = site.projects | where: "featured", true | sort: "order" %}
+{% if featured.size > 0 %}
+<section>
+  <h2>Selected projects</h2>
+  <div class="cards">{% for p in featured %}{% include card.html %}{% endfor %}</div>
+  <p><a href="/projects/">All projects</a></p>
+</section>
+{% endif %}
+{% if site.posts.size > 0 %}
+<section>
+  <h2>Latest writing</h2>
+  <ul class="posts">{% for post in site.posts limit: 3 %}<li><a href="{{ post.url }}">{{ post.title }}</a><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %-d, %Y" }}</time></li>{% endfor %}</ul>
+</section>
+{% endif %}
+<script src="/assets/dino.js" defer></script>

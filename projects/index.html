@@ -1,0 +1,20 @@
+---
+layout: default
+title: Projects
+summary: Circuit boards, camera systems, lab automation, control and robots by Rex Zhu.
+---
+<h1>Projects</h1>
+{% assign all = site.projects | sort: "order" %}
+{% assign types = "" | split: "" %}{% assign skills = "" | split: "" %}
+{% for p in all %}{% assign types = types | concat: p.type %}{% assign skills = skills | concat: p.skills %}{% endfor %}
+{% assign types = types | uniq | sort %}{% assign skills = skills | uniq | sort_natural %}
+<div class="filters" role="group" aria-label="Filter projects by skill" hidden>
+  <button type="button" data-tag="" aria-pressed="true">All</button>
+  {% for s in types %}<button type="button" data-tag="{{ s | escape }}" aria-pressed="false">{{ s }}</button>
+  {% endfor %}{% for s in skills %}<button type="button" data-tag="{{ s | escape }}" aria-pressed="false">{{ s }}</button>
+  {% endfor %}
+</div>
+<p class="sr" role="status" id="count"></p>
+<h2 class="sr">Project list</h2>
+<div class="cards">{% for p in all %}{% include card.html %}{% endfor %}</div>
+<script src="/assets/filter.js" defer></script>

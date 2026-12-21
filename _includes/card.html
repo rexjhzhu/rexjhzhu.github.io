@@ -1,0 +1,8 @@
+<article class="card" data-tags="{{ p.type | concat: p.skills | join: '|' | escape }}">
+  <a class="thumb" href="{{ p.url }}" tabindex="-1" aria-hidden="true"><img src="{{ p.thumbnail | default: '/assets/images/placeholder.svg' }}" alt="" width="640" height="400" loading="lazy"></a>
+  <div>
+    <h3><a href="{{ p.url }}">{{ p.title }}</a></h3>
+    <p>{{ p.summary }}</p>
+    <p class="meta">{{ p.skills | join: ", " }}</p>
+  </div>
+</article>
