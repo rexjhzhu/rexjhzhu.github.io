@@ -52,17 +52,21 @@ section + section, .walk + section { margin-top: 64px; }
 section > h2 { margin-bottom: 28px; }
 section > .cards + p { margin-top: 28px; }
 
-.walk { border-bottom: 1px solid var(--line); margin-top: 40px; height: 52px; position: relative; }
+.walk { border-bottom: 1px solid var(--line); margin-top: 40px; height: 52px; position: relative; overflow-x: clip; }
 .dino { position: absolute; bottom: -1px; left: 0; width: 44px; height: 47px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--accent); }
 .dino svg { display: block; width: 100%; height: 100%; fill: currentColor; }
-.stepA, .stepB, .walking .stand { visibility: hidden; }
+.stepA, .stepB { visibility: hidden; }
 @media (prefers-reduced-motion: no-preference) {
-  .walking { animation: walk 7s linear both; }
+  .walking .stand { visibility: hidden; }
+  .walking { animation: walk var(--lap, 30s) linear infinite; }
   .walking .stepA { animation: step .36s steps(1) infinite; }
   .walking .stepB { animation: step .36s steps(1) -.18s infinite; }
+  /* Wait while someone points at it or reaches it with the keyboard. */
+  .walking:focus-visible, .walking:focus-visible g { animation-play-state: paused; }
+  @media (hover: hover) { .walking:hover, .walking:hover g { animation-play-state: paused; } }
   .jumping svg { animation: jump .45s ease-out; }
 }
-@keyframes walk { from { left: 0; } to { left: 240px; } }
+@keyframes walk { from { left: -44px; } to { left: 100%; } }
 @keyframes step { 0% { visibility: visible; } 50%, 100% { visibility: hidden; } }
 @keyframes jump { 45% { transform: translateY(-26px); } }
 

@@ -1,10 +1,10 @@
-// The dinosaur walks a short way once, then stands. Clicking it makes it jump.
+// The dinosaur walks off the right side and comes back on the left. Clicking it makes it jump.
+// It stands still for visitors whose device is set to reduce motion.
 const dino = document.querySelector(".dino");
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  dino.classList.add("walking");
-  dino.addEventListener("animationend", (e) => {
-    if (e.animationName === "walk") { dino.classList.remove("walking"); dino.style.left = "240px"; }
-    if (e.animationName === "jump") dino.classList.remove("jumping");
-  });
-}
+const SPEED = 35; // pixels per second
+const setLap = () => dino.style.setProperty("--lap", (dino.parentElement.clientWidth + 44) / SPEED + "s");
+setLap();
+addEventListener("resize", setLap);
+dino.classList.add("walking");
 dino.addEventListener("click", () => dino.classList.add("jumping"));
+dino.addEventListener("animationend", (e) => { if (e.animationName === "jump") dino.classList.remove("jumping"); });
