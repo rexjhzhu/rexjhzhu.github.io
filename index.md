@@ -1,7 +1,7 @@
 ---
 layout: home
 title: Rex Zhu
-headline: Electrical and Computer Engineering student at Carnegie Mellon University
-availability: I'm open to internships and engineering roles.
+headline: Electrical and Computer Engineering Student at Carnegie Mellon University graduating in May of 2030
+availability: ''
 ---
-I design circuit boards and pick camera lenses for Carnegie Mellon's Formula SAE Electric team. Before that I built competition robots and ran a hyperspectral camera in a photonics lab.
+Intrigued by the applications of sensing, robotics, and embedded systems in healthcare, agriculture, and more. My experience ranges from designing PCBs and optimizing camera lenses for CMU's FSAE Electric Team to leveraging Hyperspectral Imaging and ML to replicate several tissue staining methods in one pass.
