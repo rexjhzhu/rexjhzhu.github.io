@@ -25,6 +25,10 @@
     <nav aria-label="Main">
       {%- assign links = "Projects,Blog,Resume,About" | split: "," -%}
       {%- for l in links -%}
+      {%- if l == "Resume" %}
+      <a href="{{ site.resume_pdf }}" target="_blank" rel="noopener">Resume</a>
+      {%- continue -%}
+      {%- endif -%}
       {%- assign u = l | downcase | prepend: "/" | append: "/" %}
       <a href="{{ u }}"{% if page.url == u %} aria-current="page"{% elsif page.url contains u %} class="within"{% endif %}>{{ l }}</a>
       {%- endfor %}

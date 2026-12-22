@@ -32,7 +32,6 @@ const FIELDS = {
 const PAGES = [
   { path: "index.md", kind: "home", title: "Home" },
   { path: "about/index.md", kind: "page", title: "About" },
-  { path: "resume/index.md", kind: "page", title: "Resume" },
 ];
 
 const $ = (id) => document.getElementById(id);

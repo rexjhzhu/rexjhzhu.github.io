@@ -6,9 +6,9 @@ layout: default
   <p class="headline">{{ page.headline }}</p>
   <div class="prose">{{ content }}</div>
   {% if page.availability %}<p class="availability">{{ page.availability | smartify }}</p>{% endif %}
-  <p class="actions"><a class="button" href="/projects/">View projects</a> <a class="button quiet" href="{{ site.resume_pdf }}">Resume (PDF)</a></p>
+  <p class="actions"><a class="button" href="/projects/">View projects</a> <a class="button quiet" href="{{ site.resume_pdf }}" target="_blank" rel="noopener">Resume (PDF)</a></p>
 </section>
-<div class="walk"><button type="button" class="dino" aria-label="Make the dinosaur jump">{% include dino.html %}</button></div>
+<div class="game"><img src="/assets/images/dino.svg" alt="" width="48" height="54"></div>
 {% assign featured = site.projects | where: "featured", true | sort: "order" %}
 {% if featured.size > 0 %}
 <section>

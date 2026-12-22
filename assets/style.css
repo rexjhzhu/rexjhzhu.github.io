@@ -48,27 +48,15 @@ img { max-width: 100%; height: auto; }
 .button { display: inline-block; padding: 9px 18px; border: 1px solid var(--accent); border-radius: var(--corner); background: var(--accent); color: var(--background); text-decoration: none; font-weight: 500; }
 .button.quiet { background: transparent; color: var(--accent); }
 .button:hover { text-decoration: underline; }
-section + section, .walk + section { margin-top: 64px; }
+section + section, .game + section { margin-top: 64px; }
 section > h2 { margin-bottom: 28px; }
 section > .cards + p { margin-top: 28px; }
 
-.walk { border-bottom: 1px solid var(--line); margin-top: 40px; height: 52px; position: relative; overflow-x: clip; }
-.dino { position: absolute; bottom: -1px; left: 0; width: 44px; height: 47px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--accent); }
-.dino svg { display: block; width: 100%; height: 100%; fill: currentColor; }
-.stepA, .stepB { visibility: hidden; }
-@media (prefers-reduced-motion: no-preference) {
-  .walking .stand { visibility: hidden; }
-  .walking { animation: walk var(--lap, 30s) linear infinite; }
-  .walking .stepA { animation: step .36s steps(1) infinite; }
-  .walking .stepB { animation: step .36s steps(1) -.18s infinite; }
-  /* Wait while someone points at it or reaches it with the keyboard. */
-  .walking:focus-visible, .walking:focus-visible g { animation-play-state: paused; }
-  @media (hover: hover) { .walking:hover, .walking:hover g { animation-play-state: paused; } }
-  .jumping svg { animation: jump .45s ease-out; }
-}
-@keyframes walk { from { left: -44px; } to { left: 100%; } }
-@keyframes step { 0% { visibility: visible; } 50%, 100% { visibility: hidden; } }
-@keyframes jump { 45% { transform: translateY(-26px); } }
+/* The dinosaur game. dino.js draws it on a canvas that reaches up to the buttons. */
+.game { position: relative; height: 84px; margin-top: 40px; border-bottom: 1px solid var(--line); }
+.game img { position: absolute; left: 40px; bottom: 0; }
+.game canvas { position: absolute; left: 0; bottom: 0; pointer-events: none; }
+.game button { position: absolute; right: 0; top: 0; padding: 4px 0; border: 0; background: none; font: inherit; font-size: 1.0625rem; color: var(--soft-text); text-decoration: underline; text-underline-offset: .18em; cursor: pointer; }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 44px 32px; }
 .card[hidden] { display: none; }
@@ -105,4 +93,4 @@ h1 + .posts, h1 + p:not(.headline, .meta, .actions) { margin-top: 28px; }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 32px; padding: 24px 0 32px; border-top: 1px solid var(--line); font-size: 1.0625rem; color: var(--soft-text); }
 footer .contact { display: flex; flex-wrap: wrap; gap: 6px 20px; }
 @media (max-width: 560px) { body { padding: 0 20px; } main { padding-top: 32px; } .top { padding: 14px 0; } .top { position: relative; } .top nav { width: 100%; } .icons { position: absolute; top: 14px; right: 0; } }
-@media print { .top nav, footer, .actions, .walk { display: none; } }
+@media print { .top nav, footer, .actions, .game { display: none; } }

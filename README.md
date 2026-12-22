@@ -12,12 +12,12 @@ Open a file on GitHub, click the pencil, change it and click **Commit changes**.
 
 | To change | Edit |
 | --- | --- |
-| Home, About, Resume text | `index.md`, `about/index.md`, `resume/index.md` |
+| Home and About text | `index.md`, `about/index.md` |
 | A project | its file in `_projects/` |
 | A blog post | its file in `_posts/`, named like `2026-12-21-my-post.md` |
 | Email, links, footer, search description, visitor statistics | `_config.yml` |
 | Colors, font, spacing | the top of `assets/style.css` |
-| The resume PDF | replace `assets/files/rex-zhu-resume.pdf`, keeping the name |
+| The resume (every Resume link opens this PDF) | replace `assets/files/rex-zhu-resume.pdf`, keeping the name |
 
 To add a project, copy an existing file in `_projects/`, rename it and change the text. The file name becomes its address.
 
