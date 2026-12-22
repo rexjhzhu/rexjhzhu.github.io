@@ -1,10 +1,11 @@
 // The little dinosaur game on the home page. It plays itself: the dinosaur jumps the cactuses,
 // then jumps too high, bumps its head on the button above, falls over dizzy, and starts again.
-// Visitors can pause it, and it stays still for anyone whose device is set to reduce motion.
+// It stays still for anyone whose device is set to reduce motion.
 
 const SPEED = 150;              // how fast the ground moves, in pixels per second
-const CACTUSES = [2, 4.2, 6.4]; // when the dinosaur meets each cactus, in seconds
-const RUN = 9;                  // when it bumps its head, in seconds
+const RUN = 19;                 // how long it runs before each head bump, in seconds
+const FIRST = 9;                // how long before the first head bump, so that new visitors see one soon
+const CACTUSES = [2, 4.2, 6.4, 8.7, 11, 13.2, 15.6]; // when it meets each cactus, in seconds into the run
 const DIZZY = 2.8;              // how long it stays dizzy, in seconds
 
 const CELL = 3;                 // size of one "pixel" of the drawings
@@ -50,7 +51,7 @@ const ctx = canvas.getContext("2d");
 const color = getComputedStyle(document.documentElement).getPropertyValue("--accent");
 const paper = getComputedStyle(document.documentElement).getPropertyValue("--background");
 let width, height, ground, ceiling, target;
-let time = 0, last = null, frame = 0, paused = false, onScreen = true;
+let time = RUN - FIRST, last = null, frame = 0, onScreen = false;
 
 // Finds the button above the dinosaur, and makes the canvas reach it.
 function measure() {
@@ -177,7 +178,7 @@ function tick(now) {
 function update() {
   cancelAnimationFrame(frame);
   last = null;
-  if (!paused && onScreen) frame = requestAnimationFrame(tick);
+  if (onScreen && !still.matches) frame = requestAnimationFrame(tick);
 }
 
 canvas.setAttribute("aria-hidden", "true");
@@ -187,14 +188,5 @@ document.fonts.ready.then(measure);
 new ResizeObserver(measure).observe(document.querySelector(".hero"));
 
 const still = matchMedia("(prefers-reduced-motion: reduce)");
-const button = Object.assign(document.createElement("button"), { type: "button", textContent: "Pause" });
-button.setAttribute("aria-label", "Pause the dinosaur");
-button.onclick = () => {
-  paused = !paused;
-  button.textContent = paused ? "Play" : "Pause";
-  button.setAttribute("aria-label", button.textContent + " the dinosaur");
-  update();
-};
-game.append(button);
-if (still.matches) button.click();
+still.addEventListener("change", update);
 new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; update(); }).observe(game);
