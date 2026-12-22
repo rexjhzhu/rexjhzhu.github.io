@@ -33,7 +33,7 @@ img { max-width: 100%; height: auto; }
 
 .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 32px; padding: 24px 0; }
 .top a { text-decoration: none; color: var(--text); }
-.top .name { font-weight: 700; font-size: 1.3rem; padding: 6px 0; }
+.top .name { font-weight: 700; font-size: 1.65rem; padding: 6px 0; }
 .top nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; }
 .top nav > a { padding: 6px 0; }
 .top nav a:hover, .top nav a[aria-current], .top nav a.within { text-decoration: underline; text-decoration-thickness: 2px; }
@@ -128,5 +128,5 @@ h1 + .posts, h1 + p:not(.headline, .meta, .actions) { margin-top: 28px; }
 
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 32px; padding: 24px 0 32px; border-top: 1px solid var(--line); font-size: 1.0625rem; color: var(--soft-text); }
 footer .contact { display: flex; flex-wrap: wrap; gap: 6px 20px; }
-@media (max-width: 560px) { body { padding: 0 20px; } main { padding-top: 32px; } .top { padding: 14px 0; } .top { position: relative; } .top nav { width: 100%; } .icons { position: absolute; top: 14px; right: 0; } }
+@media (max-width: 560px) { body { padding: 0 20px; } main { padding-top: 32px; } .top { padding: 14px 0; } .top { position: relative; } .top nav { width: 100%; } .icons { position: absolute; top: 18px; right: 0; } }
 @media print { .top nav, footer, .actions, .game { display: none; } }

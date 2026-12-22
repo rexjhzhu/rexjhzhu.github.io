@@ -23,7 +23,7 @@
   <header class="top">
     <a class="name" href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Rex Zhu</a>
     <nav aria-label="Main">
-      {%- assign links = "Projects,Blog,Resume,About" | split: "," -%}
+      {%- assign links = "About,Projects,Resume,Blog" | split: "," -%}
       {%- for l in links -%}
       {%- if l == "Resume" %}
       <a href="{{ site.resume_pdf }}" target="_blank" rel="noopener">Resume</a>
