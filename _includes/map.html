@@ -1,0 +1,4 @@
+<div class="map{% if include.small %} small{% endif %}" hidden>
+  <script type="application/json">{"areas": {{ site.data.areas | jsonify | replace: "</", "<\/" }}, "projects": [{% assign list = site.projects | sort: "order" %}{% for p in list %}{"areas": {% if p.type %}{{ p.type | join: "|" | downcase | split: "|" | jsonify | replace: "</", "<\/" }}{% else %}[]{% endif %}}{% unless forloop.last %}, {% endunless %}{% endfor %}]}</script>
+  <p class="map-caption">{% if include.small %}Each dot is a project. Pick a circle or an overlap.{% else %}Each dot is a project. Pick a circle, or an overlap to see work that combines areas.{% endif %}</p>
+</div>

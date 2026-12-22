@@ -1,6 +1,5 @@
 .editor-page main { padding-top: 24px; }
 [hidden] { display: none !important; }
-.textlink { font: inherit; padding: 6px 0; border: 0; background: none; color: var(--accent); text-decoration: underline; text-underline-offset: .18em; cursor: pointer; }
 .top .textlink { color: var(--text); text-decoration: none; }
 .button { font: inherit; font-weight: 500; cursor: pointer; }
 .button:disabled { opacity: .55; cursor: default; }
@@ -29,6 +28,11 @@ code { font-size: .9em; }
 #fields fieldset { border: 0; padding: 0; margin: 0; display: flex; gap: 4px 24px; flex-wrap: wrap; }
 #fields legend { font-weight: 500; padding: 0; }
 #fields img { display: block; width: 200px; aspect-ratio: 8 / 5; object-fit: cover; border-radius: var(--corner); margin: 6px 0; }
+.circles p { flex-basis: 100%; }
+.circle { display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1.6fr) auto; gap: 8px 16px; align-items: end; width: 100%; padding: 12px 0; border-bottom: 1px solid var(--line); }
+#fields .circle input[type="color"] { padding: 4px; height: 44px; cursor: pointer; }
+#fields .circles > .button { margin-top: 12px; }
+@media (max-width: 640px) { .circle { grid-template-columns: 64px minmax(0, 1fr); } .circle label:nth-child(3) { grid-column: 1 / -1; } .circle .textlink { justify-self: start; } }
 .after { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 20px; }
 dialog { max-width: 30em; border: 1px solid var(--line); border-radius: var(--corner); background: var(--background); color: var(--text); padding: 24px; }
 dialog::backdrop { background: rgb(20 20 18 / .4); }

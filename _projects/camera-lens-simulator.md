@@ -3,7 +3,7 @@ title: Camera lens selection and simulator
 summary: An interactive simulator and four benchmarks for choosing the camera lens on a driverless race car.
 team: Carnegie Mellon Formula SAE Electric, Driverless Perceptions
 period: August 2026 to present
-type: [Software, Hardware]
+type: [Electronics, Software]
 skills: [Computer Vision, Simulation]
 thumbnail: /assets/images/camera-lens-simulator.svg
 thumbnail_alt: Placeholder drawing of light passing through a lens

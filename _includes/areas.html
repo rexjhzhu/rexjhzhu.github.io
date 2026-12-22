@@ -1,0 +1,1 @@
+<ul class="areas" aria-label="Areas">{% for t in include.types %}{% assign id = t | downcase %}{% assign a = site.data.areas | where: "id", id | first %}{% if a %}<li style="--area: {{ a.color | escape }}">{% if include.links %}<a href="/projects/?area={{ id | url_encode }}">{{ a.name }}</a>{% else %}{{ a.name }}{% endif %}</li>{% endif %}{% endfor %}</ul>

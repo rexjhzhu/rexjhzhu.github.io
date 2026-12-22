@@ -8,6 +8,6 @@ layout: default
   <p class="meta">{% if page.team %}{{ page.team }}{% endif %}{% if page.team and page.period %}, {% endif %}{{ page.period }}</p>
   {% if page.thumbnail %}<img class="lead" src="{{ page.thumbnail }}" alt="{{ page.thumbnail_alt | escape }}" width="640" height="400">{% endif %}
   <div class="prose">{{ content }}</div>
-  {% assign tags = page.type | concat: page.skills %}
-  {% if tags.size > 0 %}<ul class="tags" aria-label="Skills and tools">{% for s in tags %}<li><a href="/projects/?tag={{ s | url_encode }}">{{ s }}</a></li>{% endfor %}</ul>{% endif %}
+  {% include areas.html types=page.type links=true %}
+  {% if page.skills.size > 0 %}<ul class="tags" aria-label="Skills and tools">{% for s in page.skills %}<li><a href="/projects/?tag={{ s | url_encode }}">{{ s }}</a></li>{% endfor %}</ul>{% endif %}
 </article>

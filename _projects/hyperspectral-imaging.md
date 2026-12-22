@@ -3,7 +3,7 @@ title: Hyperspectral imaging automation
 summary: A camera control script and 150+ curated tissue samples for training a virtual staining model.
 team: Laboratory of Micro/Nano Photonics, Washington University in St. Louis
 period: August 2025 to May 2026
-type: [Software]
+type: [Software, Healthcare]
 skills: [MATLAB, Python]
 thumbnail: /assets/images/hyperspectral-imaging.svg
 thumbnail_alt: Placeholder drawing of stacked image layers and a spectrum

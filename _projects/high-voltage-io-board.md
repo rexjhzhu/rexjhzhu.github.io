@@ -3,7 +3,7 @@ title: High-voltage I/O board
 summary: A standalone isolated circuit board for an electric race car, with a 58% smaller footprint than the system it replaces.
 team: Carnegie Mellon Formula SAE Electric, Tractive Systems
 period: August 2026 to present
-type: [Hardware]
+type: [Electronics]
 skills: [Altium Designer, Soldering]
 thumbnail: /assets/images/high-voltage-io-board.svg
 thumbnail_alt: Placeholder drawing of a circuit board

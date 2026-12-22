@@ -2,10 +2,13 @@
 layout: default
 ---
 <section class="hero">
+  <div class="intro">
   <h1>{{ page.name_heading | default: site.title }}</h1>
   <p class="headline">{{ page.headline }}</p>
   <div class="prose">{{ content }}</div>
   {% if page.availability %}<p class="availability">{{ page.availability | smartify }}</p>{% endif %}
+  </div>
+  {% include map.html small=true %}
   <p class="actions"><a class="button" href="/projects/">View projects</a> <a class="button quiet" href="{{ site.resume_pdf }}" target="_blank" rel="noopener">Resume (PDF)</a></p>
 </section>
 <div class="game"><img src="/assets/images/dino.svg" alt="" width="48" height="54"></div>
@@ -24,3 +27,4 @@ layout: default
 </section>
 {% endif %}
 <script src="/assets/dino.js" defer></script>
+<script type="module">import { drawMap } from "/assets/map.js"; drawMap(document.querySelector(".map"));</script>

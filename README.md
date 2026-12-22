@@ -14,6 +14,8 @@ Open a file on GitHub, click the pencil, change it and click **Commit changes**.
 | --- | --- |
 | Home and About text | `index.md`, `about/index.md` |
 | A project | its file in `_projects/` |
+| The circles on the project map | `_data/areas.yml` |
+| Which circles a project is in | the `type` line of its file, such as `type: [hardware, software]` |
 | A blog post | its file in `_posts/`, named like `2026-12-21-my-post.md` |
 | Email, links, footer, search description, visitor statistics | `_config.yml` |
 | Colors, font, spacing | the top of `assets/style.css` |

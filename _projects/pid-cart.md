@@ -1,7 +1,7 @@
 ---
 title: Cart-and-beam PID control
 summary: A rolling cart that holds a set position along a 25 cm track.
-type: [Software, Hardware]
+type: [Hardware, Electronics, Software]
 skills: [Arduino, 3D Printing, PID Control]
 thumbnail: /assets/images/pid-cart.svg
 thumbnail_alt: Placeholder drawing of a cart on a beam

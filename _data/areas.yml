@@ -1,0 +1,18 @@
+# The circles on the project map. A project joins a circle when its "type" line lists the circle's id.
+# Change name, covers and color freely. Keep the id the same, because projects refer to it.
+- id: hardware
+  name: Hardware
+  covers: CAD and 3D printing
+  color: "#B5471B"
+- id: electronics
+  name: Electronics
+  covers: Circuit boards, Arduinos and sensors
+  color: "#C99A00"
+- id: software
+  name: Software
+  covers: Coding, simulation and machine learning
+  color: "#2B5BA8"
+- id: healthcare
+  name: Healthcare
+  covers: Medical imaging and research
+  color: "#D45C9E"

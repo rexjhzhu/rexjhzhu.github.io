@@ -4,15 +4,14 @@ const SITE = "rexjhzhu.github.io";
 const DRAFTS = "website-drafts";
 const BRANCH = "main";
 
-const SKILLS_HELP = "Separate with commas. These become the filter buttons.";
 const FIELDS = {
   project: [
     { key: "title", label: "Title", required: true, wide: true },
     { key: "summary", label: "One-sentence summary", required: true, wide: true },
     { key: "team", label: "Team or organization" },
     { key: "period", label: "Dates", help: "For example: August 2026 to present" },
-    { key: "type", label: "Category", kind: "checks", options: ["Hardware", "Software"] },
-    { key: "skills", label: "Skills and tools", kind: "list", help: SKILLS_HELP },
+    { key: "type", label: "Circles on the project map", kind: "circles", wide: true, help: "Tick more than one to put the project where they overlap." },
+    { key: "skills", label: "Skills and tools", kind: "list", help: "Separate with commas." },
     { key: "thumbnail", label: "Main image", kind: "image" },
     { key: "thumbnail_alt", label: "Describe the image", help: "Read aloud to people who can't see it." },
     { key: "order", label: "Position", kind: "number", help: "1 comes first." },
@@ -27,16 +26,21 @@ const FIELDS = {
     { key: "headline", label: "Headline", required: true, wide: true },
     { key: "availability", label: "Availability", wide: true, help: "Leave empty to hide it." },
   ],
+  map: [{ key: "areas", kind: "areas", wide: true }],
   page: [{ key: "title", label: "Title", required: true }, { key: "summary", label: "Description for search results", wide: true }],
 };
+const MOST_CIRCLES = 6;
+const NEW_COLORS = ["#4a8f3c", "#7d4fc0", "#1f8f8f", "#777777"];
 const PAGES = [
   { path: "index.md", kind: "home", title: "Home" },
+  { path: "_data/areas.yml", kind: "map", title: "Project map circles" },
   { path: "about/index.md", kind: "page", title: "About" },
 ];
 
 const $ = (id) => document.getElementById(id);
 let token = sessionStorage.getItem("token") || localStorage.getItem("token");
 let draftsOnGitHub = false;
+let areas = [];      // the circles on the project map
 let docs = [];       // everything on the list
 let doc = null;      // the one that is open
 let editor = null;
@@ -105,15 +109,20 @@ async function commit(message, changes) {
 
 /* ---------- Page files: settings between --- lines, then the text ---------- */
 
+const MAP_NOTE = `# The circles on the project map. A project joins a circle when its "type" line lists the circle's id.
+# Change name, covers and color freely. Keep the id the same, because projects refer to it.
+`;
 const yamlOptions = { schema: jsyaml.CORE_SCHEMA };
-function parse(text) {
+function parse(text, kind) {
+  if (kind === "map") return { data: { title: "Project map circles", areas: jsyaml.load(text, yamlOptions) || [] }, body: "" };
   const m = /^---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)([\s\S]*)$/.exec(text);
   let body = m ? m[2] : text;
   const raw = /^\s*\{% raw %\}\n([\s\S]*)\n\{% endraw %\}\s*$/.exec(body);
   if (raw) body = raw[1];
   return { data: (m && jsyaml.load(m[1], yamlOptions)) || {}, body: body.trim() };
 }
-function serialize({ data, body }) {
+function serialize({ data, body }, kind) {
+  if (kind === "map") return MAP_NOTE + jsyaml.dump(data.areas, { ...yamlOptions, lineWidth: -1 });
   // Double braces mean something to the site builder, so mark them as plain text.
   if (/\{\{|\{%/.test(body)) body = `{% raw %}\n${body}\n{% endraw %}`;
   return `---\n${jsyaml.dump(data, { ...yamlOptions, lineWidth: -1, flowLevel: 1 })}---\n${body}\n`;
@@ -215,11 +224,13 @@ async function run(action) {
 const pretty = (name) => { const s = name.replace(/\.md$/, "").replace(/^\d{4}-\d\d-\d\d-/, "").replace(/-/g, " "); return s[0].toUpperCase() + s.slice(1); };
 
 async function openList() {
-  const [projects, posts, drafts] = await Promise.all([
+  const [projects, posts, drafts, map] = await Promise.all([
     orNull(api(`${repo(SITE)}/contents/_projects?ref=${BRANCH}`)),
     orNull(api(`${repo(SITE)}/contents/_posts?ref=${BRANCH}`)),
     allDrafts(),
+    readFile(SITE, "_data/areas.yml"),
   ]);
+  areas = map ? parse(map.text, "map").data.areas : [];
   const live = (files, kind) => (files || []).filter((f) => f.name.endsWith(".md")).map((f) => ({ id: f.path, path: f.path, kind, title: pretty(f.name) }));
   docs = [
     ...live(projects, "project"),
@@ -234,7 +245,7 @@ async function openList() {
   $("where").textContent = draftsOnGitHub
     ? `Drafts are kept in your private ${DRAFTS} repository when you choose Save draft.`
     : `Drafts are kept in this browser only. To use them on other devices, create a private repository named ${DRAFTS} and give your token access to it.`;
-  const groups = [["Projects", ["project"]], ["Blog posts", ["post"]], ["Pages", ["home", "page"]]].map(([name, kinds]) => {
+  const groups = [["Projects", ["project"]], ["Blog posts", ["post"]], ["Pages", ["home", "map", "page"]]].map(([name, kinds]) => {
     const items = docs.filter((d) => kinds.includes(d.kind)).map((d) => {
       const li = document.createElement("li");
       const b = Object.assign(document.createElement("button"), { type: "button", className: "textlink", textContent: d.title });
@@ -257,7 +268,7 @@ async function openDoc(item) {
   if (!d) {
     const file = await readFile(SITE, item.path);
     if (!file) throw new Error("That page is no longer on the site.");
-    d = { id: item.id, path: item.path, kind: item.kind, baseSha: file.sha, ...parse(file.text) };
+    d = { id: item.id, path: item.path, kind: item.kind, baseSha: file.sha, ...parse(file.text, item.kind) };
   }
   startEditing(structuredClone(d), Boolean(item.draft));
 }
@@ -268,7 +279,9 @@ function startEditing(d, isDraft) {
   $("fields").replaceChildren(...FIELDS[d.kind].map(fieldRow));
   show("edit");
   editor?.destroy();
-  editor = new ToastEditor({
+  editor = null;
+  $("body").hidden = d.kind === "map"; // the circles have no text of their own
+  if (d.kind !== "map") editor = new ToastEditor({
     el: $("body"),
     height: "auto",
     minHeight: "380px",
@@ -280,8 +293,8 @@ function startEditing(d, isDraft) {
     hooks: { addImageBlobHook: (blob, insert) => { shrink(blob).then((url) => insert(url, ""), (e) => say(e.message)); return false; } },
   });
   // Until something is typed, keep the original text exactly, not the editor's version of it.
-  doc.bodyShown = editor.getMarkdown();
-  editor.on("change", touched);
+  doc.bodyShown = editor?.getMarkdown();
+  editor?.on("change", touched);
   $("state").textContent = isDraft ? "Draft, not on the site yet" : d.path ? "Same as the live site" : "New draft";
   $("discard").hidden = !isDraft;
   $("unpublish").hidden = !(d.path && ["project", "post"].includes(d.kind));
@@ -292,16 +305,22 @@ function fieldRow(f) {
   const value = doc.data[f.key];
   const set = (v) => { doc.data[f.key] = v; touched(); };
   const small = f.help ? [Object.assign(document.createElement("small"), { textContent: f.help })] : [];
-  const row = document.createElement(f.kind === "checks" ? "fieldset" : f.kind === "image" ? "div" : "label");
+  const row = document.createElement(["circles", "areas"].includes(f.kind) ? "fieldset" : f.kind === "image" ? "div" : "label");
   if (f.wide) row.className = "wide";
   const input = document.createElement("input");
-  if (f.kind === "checks") {
-    row.append(Object.assign(document.createElement("legend"), { textContent: f.label }));
-    for (const o of f.options) {
+  if (f.kind === "areas") {
+    row.className = "wide circles";
+    drawCircles(row);
+  } else if (f.kind === "circles") {
+    const legend = Object.assign(document.createElement("legend"), { textContent: f.label });
+    legend.append(...small);
+    row.append(legend);
+    const chosen = (value || []).map((v) => String(v).toLowerCase());
+    for (const a of areas) {
       const l = Object.assign(document.createElement("label"), { className: "check" });
-      const c = Object.assign(document.createElement("input"), { type: "checkbox", value: o, checked: (value || []).includes(o) });
+      const c = Object.assign(document.createElement("input"), { type: "checkbox", value: a.id, checked: chosen.includes(a.id) });
       c.onchange = () => set([...row.querySelectorAll("input:checked")].map((x) => x.value));
-      l.append(c, o);
+      l.append(c, a.name);
       row.append(l);
     }
   } else if (f.kind === "check") {
@@ -333,6 +352,50 @@ function fieldRow(f) {
   return row;
 }
 
+// One line for each circle: its name, what it covers and its color.
+function drawCircles(row) {
+  const list = doc.data.areas;
+  const text = (a, key, label, required) => {
+    const l = document.createElement("label");
+    const i = Object.assign(document.createElement("input"), { type: "text", value: a[key] || "", required });
+    i.oninput = () => { a[key] = i.value; touched(); };
+    l.append(label, i);
+    return l;
+  };
+  const lines = list.map((a, n) => {
+    const line = Object.assign(document.createElement("div"), { className: "circle" });
+    const color = Object.assign(document.createElement("label"), { textContent: "Color" });
+    const pick = Object.assign(document.createElement("input"), { type: "color", value: a.color });
+    pick.oninput = () => { a.color = pick.value; touched(); };
+    color.append(pick);
+    const remove = Object.assign(document.createElement("button"), { type: "button", className: "textlink", textContent: "Remove" });
+    remove.setAttribute("aria-label", `Remove ${a.name || "this circle"}`);
+    remove.onclick = () => { list.splice(n, 1); touched(); drawCircles(row); };
+    line.append(color, text(a, "name", "Name", true), text(a, "covers", "What it covers", false), remove);
+    return line;
+  });
+  const add = Object.assign(document.createElement("button"), { type: "button", className: "button quiet", textContent: "Add a circle" });
+  add.hidden = list.length >= MOST_CIRCLES;
+  add.onclick = () => {
+    list.push({ id: "", name: "", covers: "", color: NEW_COLORS.find((c) => !list.some((a) => a.color.toLowerCase() === c)) || "#777777" });
+    touched();
+    drawCircles(row);
+    row.querySelector(".circle:last-of-type input[type=text]").focus();
+  };
+  const note = Object.assign(document.createElement("p"), { textContent: "To put a project in a circle, open the project and tick the circle. Overlaps appear by themselves when a project has more than one. A circle shows once it has a project." });
+  row.replaceChildren(note, ...lines, add);
+}
+// A circle gets its id from its first name and keeps it, so renaming never loses its projects.
+function nameCircles(list) {
+  for (const a of list) {
+    if (a.id) continue;
+    const id = slugify(a.name);
+    let n = 1;
+    while (list.some((b) => b.id === (n > 1 ? `${id}-${n}` : id))) n++;
+    a.id = n > 1 ? `${id}-${n}` : id;
+  }
+}
+
 // Makes photos web-sized. Redrawing also removes hidden details such as where a photo was taken.
 async function shrink(file) {
   const bitmap = await createImageBitmap(file).catch(() => { throw new Error("This browser can't read that image. Try a JPEG or PNG."); });
@@ -345,7 +408,7 @@ async function shrink(file) {
 /* ---------- Saving and publishing ---------- */
 
 function collect() {
-  const now = editor.getMarkdown();
+  const now = editor?.getMarkdown();
   if (now !== doc.bodyShown) { doc.body = now; doc.bodyShown = now; }
   const { bodyShown, ...d } = doc;
   return { ...d, savedAt: Date.now() };
@@ -376,9 +439,10 @@ async function saveDraft() {
 
 const slugify = (s) => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "untitled";
 const today = () => new Date().toLocaleDateString("en-CA");
-const urlOf = (path) => path === "index.md" ? "/" : path.startsWith("_projects/") ? `/projects/${path.slice(10, -3)}/` : path.startsWith("_posts/") ? `/blog/${path.slice(18, -3)}/` : "/" + path.replace(/index\.md$/, "");
+const urlOf = (path) => path === "index.md" ? "/" : path.startsWith("_projects/") ? `/projects/${path.slice(10, -3)}/` : path === "_data/areas.yml" ? "/projects/" : path.startsWith("_posts/") ? `/blog/${path.slice(18, -3)}/` : "/" + path.replace(/index\.md$/, "");
 
 async function publish() {
+  if (doc.kind === "map") nameCircles(doc.data.areas);
   await keepLocal();
   const d = collect();
   let path = d.path;
@@ -408,7 +472,7 @@ async function publish() {
   };
   const data = Object.fromEntries(Object.entries(d.data).map(([k, v]) => [k, typeof v === "string" ? moveImage(v) : v]));
   const body = d.body.replace(/data:image\/(?:png|jpeg);base64,[A-Za-z0-9+/=]+/g, moveImage);
-  changes.push({ path, text: serialize({ data, body }) });
+  changes.push({ path, text: serialize({ data, body }, d.kind) });
   await commit(`${d.path ? "Update" : "Add"} ${data.title || path}`, changes);
   // It is live from here on, so a failure to tidy up must not look like a failure to publish.
   const tidy = await dropDraft(d.id).then(() => "", () => " The old draft couldn't be removed, so it may still be listed.");
