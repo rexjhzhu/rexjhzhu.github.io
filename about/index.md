@@ -3,15 +3,15 @@ layout: page
 title: About
 summary: About Rex Zhu, an Electrical and Computer Engineering student at Carnegie Mellon University.
 ---
-Hi, I'm Rex! I'm originally from St. Louis, Missouri and am pursing a degree in Electrical and Computer Engineering at Carnegie Mellon University by May of 2030. 
+Hi, I'm Rex! I'm from St. Louis, Missouri and attend Carnegie Mellon University in Pittsburgh, Pennsylvania to pursue a degree in Electrical and Computer Engineering.
 
-My passion for engineering was sparked by working with my hands. My earliest memories involved ripping apart completed Lego sets to form unaesthetic conglomerates. In elementary school, I found chess and robotics, two hobbies that evolved into integral problem solving experiences. 
+My passion for engineering was sparked by playing with parts and pieces. My earliest memories involved ripping apart completed Lego sets to form unaesthetic conglomerates. In elementary school, I found chess and robotics, two hobbies that evolved into integral problem-solving experiences.
 
-Over time, my taste for engineering shifted toward interdisciplinary applications. My work in WashU's Laboratory of Micro/Nano Photonics inspired me to pursue my curiosities at the intersections of fields. My team leveraged Hyperspectral Imaging, an advance sensing technique, to replicate the output of several manual staining methods all in one snapshot. This project strung the expertise of medicine, physics, and machine learning to create our final product. 
+Over time, my taste for engineering shifted toward interdisciplinary applications. My work in WashU's Laboratory of Micro/Nano Photonics inspired me to pursue my curiosities at the intersections of fields. My team leveraged Hyperspectral Imaging, an advance sensing technique, to replicate the output of several tissue staining methods all in one snapshot. This project strung the expertise of medicine, physics, and machine learning to create our final product.
 
-Now, I'm part of two subsystems of CMU's Formula SAE Electric Racing team. On the Tractive Systems subteam, I design high-voltage PCB boards to power our car. On the Driverless Perceptions subteam, I work on integrating and calibrating our team's cameras on the hardware side.
+Now, I'm part of two subsystems of CMU's Formula SAE Electric Racing team. On the Tractive Systems subteam, I designed and soldered PCB boards that bridge our car's low-voltage and high-voltage systems in tandem. On the Perceptions subteam, I work on researching and optimizing our car's cameras for the Driverless Events in FSAE.
 
-In my spare time, I continue to play chess and solve Rubik's Cubes. More recently, I've become obsessed with frisbee and compete on CMU's Men's Club Ultimate Frisbee Team, Mr. Yuk. 
+In my spare time, I love the outdoors and taking advantage of Pittsburgh's public transportation to explore the city. More recently, I've become captivated by frisbee and compete on CMU's Men's Club Ultimate Frisbee Team, Mr. Yuk.
 
 ## Contact
 
