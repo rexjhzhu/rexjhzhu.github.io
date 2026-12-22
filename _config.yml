@@ -8,9 +8,9 @@ github: https://github.com/rexjhzhu
 resume_pdf: /assets/files/rex-zhu-resume.pdf
 footer: Rex Zhu, Pittsburgh, PA
 
-# Visitor statistics. Put your GoatCounter code between the quotes to turn them on.
+# Visitor statistics. This is your GoatCounter code. Empty the quotes to turn them off.
 # Example: if your dashboard is rexzhu.goatcounter.com, the code is "rexzhu".
-goatcounter: ""
+goatcounter: "rexjhzhu"
 
 # Below here is how the site is built. You should not need to change it.
 timezone: America/New_York
